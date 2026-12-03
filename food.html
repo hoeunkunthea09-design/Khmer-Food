@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Detail | Khmer Taste</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Khmer Taste</div>
+    <nav>
+      <a href="index.html#menu">Menu</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="#" id="cart-link" class="cart-link">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <section class="section detail" id="detail">
+    <a href="index.html#menu" class="back-link">← ត្រឡប់ទៅម៉ឺនុយ</a>
+
+    <div class="detail-top">
+      <img id="food-img" src="" alt="">
+      <div class="detail-info">
+        <h1 id="food-name"></h1>
+        <p id="food-about"></p>
+        <span class="price" id="food-price"></span>
+        <button class="buy-btn" id="detail-buy">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="detail-box">
+      <h2>គ្រឿងផ្សំ</h2>
+      <ul id="food-ingredients"></ul>
+    </div>
+
+    <div class="detail-box">
+      <h2>របៀបធ្វើ</h2>
+      <ol id="food-steps"></ol>
+    </div>
+  </section>
+
+  <footer>&copy; 2026 Khmer Taste. All rights reserved.</footer>
+
+  <!-- Cart panel -->
+  <div id="cart-panel" class="cart-panel hidden">
+    <div class="cart-box">
+      <h3>Your Order</h3>
+      <ul id="cart-items"></ul>
+      <p class="cart-total">Total: $<span id="cart-total">0.00</span></p>
+      <div class="cart-actions">
+        <button id="checkout-btn" class="buy-btn">Confirm Order</button>
+        <button id="close-btn" class="ghost-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./JS/food.js"></script>
+  <script src="./JS/cart.js"></script>
+  <script>
+    var id = new URLSearchParams(window.location.search).get('id');
+    var food = foods[id];
+
+    if (!food) {
+      document.getElementById('detail').innerHTML =
+        '<p class="center">រកមិនឃើញម្ហូបនេះទេ។ <a href="index.html#menu">ត្រឡប់ក្រោយ</a></p>';
+    } else {
+      document.title = food.name + ' | Khmer Taste';
+      document.getElementById('food-img').src = food.img;
+      document.getElementById('food-img').alt = food.name;
+      document.getElementById('food-name').textContent = food.name;
+      document.getElementById('food-about').textContent = food.about;
+      document.getElementById('food-price').textContent = '$' + food.price;
+
+      food.ingredients.forEach(function (text) {
+        var li = document.createElement('li');
+        li.textContent = text;
+        document.getElementById('food-ingredients').appendChild(li);
+      });
+
+      food.steps.forEach(function (text) {
+        var li = document.createElement('li');
+        li.textContent = text;
+        document.getElementById('food-steps').appendChild(li);
+      });
+
+      // Buy Now on the detail page
+      document.getElementById('detail-buy').addEventListener('click', function () {
+        var shortName = food.name.split(' (')[0];   // "Fish Amok (អាម៉ុក)" -> "Fish Amok"
+        addToCart(shortName, parseFloat(food.price));
+      });
+    }
+  </script>
+
+</body>
+</html>

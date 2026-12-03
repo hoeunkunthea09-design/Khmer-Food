@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khmer Taste | ហាងលក់ម្ហូបខ្មែរ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Khmer Taste</div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#" id="cart-link" class="cart-link">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>ហាងម្ហូបខ្មែរ Khmer Taste</h1>
+    <p>Authentic Cambodian food, freshly cooked every day.</p>
+    <a class="btn" href="#menu">Order Now</a>
+  </section>
+
+  <section id="menu" class="section">
+    <h2>Our Menu</h2>
+    <div class="grid">
+
+      <div class="card">
+        <a href="food.html?id=fish-amok" class="card-link">
+          <img src="./img/Fish Amok.png" alt="Fish Amok">
+          <h3>Fish Amok (អាម៉ុក)</h3>
+        </a>
+        <p>Steamed fish curry in banana leaf with coconut milk.</p>
+        <span class="price">$4.50</span>
+        <button class="buy-btn" data-name="Fish Amok" data-price="4.50">Buy Now</button>
+      </div>
+
+      <div class="card">
+        <a href="food.html?id=lok-lak" class="card-link">
+          <img src="./img/Beef Lok Lak.png" alt="Beef Lok Lak">
+          <h3>Beef Lok Lak (ឡុកឡាក់)</h3>
+        </a>
+        <p>Stir-fried beef with lime and pepper dipping sauce.</p>
+        <span class="price">$5.00</span>
+        <button class="buy-btn" data-name="Beef Lok Lak" data-price="5.00">Buy Now</button>
+      </div>
+
+      <div class="card">
+        <a href="food.html?id=nom-banh-chok" class="card-link">
+          <img src="./img/Nom Banh Chok.png" alt="Nom Banh Chok">
+          <h3>Nom Banh Chok (នំបញ្ចុក)</h3>
+        </a>
+        <p>Khmer rice noodles with fresh fish gravy and herbs.</p>
+        <span class="price">$2.50</span>
+        <button class="buy-btn" data-name="Nom Banh Chok" data-price="2.50">Buy Now</button>
+      </div>
+
+      <div class="card">
+        <a href="food.html?id=bai-sach-chrouk" class="card-link">
+          <img src="./img/Bai Sach Chrouk.png" alt="Bai Sach Chrouk">
+          <h3>Bai Sach Chrouk (បាយសាច់ជ្រូក)</h3>
+        </a>
+        <p>Grilled pork over rice with pickles. Perfect breakfast.</p>
+        <span class="price">$2.00</span>
+        <button class="buy-btn" data-name="Bai Sach Chrouk" data-price="2.00">Buy Now</button>
+      </div>
+
+      <div class="card">
+        <a href="food.html?id=kuy-teav" class="card-link">
+          <img src="./img/Kuy Teav.png" alt="Kuy Teav">
+          <h3>Kuy Teav (គុយទាវ)</h3>
+        </a>
+        <p>Pork bone broth noodle soup, a Phnom Penh favorite.</p>
+        <span class="price">$2.50</span>
+        <button class="buy-btn" data-name="Kuy Teav" data-price="2.50">Buy Now</button>
+      </div>
+
+      <div class="card">
+        <a href="food.html?id=samlor-korko" class="card-link">
+          <img src="./img/Samlor Korko.png" alt="Samlor Korko">
+          <h3>Samlor Korko (សម្លកកូរ)</h3>
+        </a>
+        <p>Traditional Khmer soup with vegetables and toasted rice.</p>
+        <span class="price">$3.50</span>
+        <button class="buy-btn" data-name="Samlor Korko" data-price="3.50">Buy Now</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about" class="section alt">
+    <h2>About Us</h2>
+    <p class="center">
+      We cook Khmer recipes passed down through our family, using fresh
+      local ingredients. Dine in, take away, or order delivery.
+    </p>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <p class="center">📍 Phnom Penh, Cambodia</p>
+    <p class="center">📞 087852401 &nbsp;|&nbsp; 🕖 Open daily 7:00 AM - 9:00 PM</p>
+  </section>
+
+  <footer>&copy; 2026 Khmer Taste. All rights reserved.</footer>
+
+  <!-- Cart panel -->
+  <div id="cart-panel" class="cart-panel hidden">
+    <div class="cart-box">
+      <h3>Your Order</h3>
+      <ul id="cart-items"></ul>
+      <p class="cart-total">Total: $<span id="cart-total">0.00</span></p>
+      <div class="cart-actions">
+        <button id="checkout-btn" class="buy-btn">Confirm Order</button>
+        <button id="close-btn" class="ghost-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./JS/cart.js"></script>
+
+</body>
+</html>
